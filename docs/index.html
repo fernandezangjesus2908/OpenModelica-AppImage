@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenModelica AppImage — Build comunitario portable y actualizable para Linux (no oficial)</title>
+  <meta name="description" content="OpenModelica AppImage no oficial para Linux x86_64: OMEdit, omc, OMShell y OMSimulator portátiles y actualizables con zsync en Ubuntu, Debian, Fedora y Arch Linux. Incluye Modelica Standard Library. Gratis y de código abierto; crédito y reconocimiento a OSMC.">
+  <meta name="keywords" content="OpenModelica AppImage, OpenModelica Ubuntu, OpenModelica Debian, OpenModelica Fedora, OpenModelica Arch Linux, OMEdit AppImage, omc Linux, OMSimulator, Modelica simulation Linux, Modelica Standard Library, AppImage actualizable, AppImageUpdate, GearLever, zsync, OpenModelica portable, OSMC">
+  <meta name="author" content="Comunidad OpenModelica AppImage (no oficial)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://fernandezangjesus2908.github.io/OpenModelica-AppImage/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="OpenModelica AppImage (comunitario, no oficial)">
+  <meta property="og:title" content="OpenModelica AppImage — Build comunitario portable y actualizable para Linux">
+  <meta property="og:description" content="AppImage no oficial de OpenModelica 1.27.2 con OMEdit, omc, OMShell, OMSimulator y actualización incremental zsync para Ubuntu, Debian, Fedora y Arch Linux. Crédito a OSMC y a la comunidad OpenModelica.">
+  <meta property="og:url" content="https://fernandezangjesus2908.github.io/OpenModelica-AppImage/">
+  <meta property="og:image" content="https://fernandezangjesus2908.github.io/OpenModelica-AppImage/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenModelica AppImage: build comunitario no oficial para Linux x86_64">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenModelica AppImage (comunitario, no oficial)">
+  <meta name="twitter:description" content="OpenModelica 1.27.2 portable y actualizable con zsync para Ubuntu, Debian, Fedora y Arch Linux.">
+  <meta name="twitter:image" content="https://fernandezangjesus2908.github.io/OpenModelica-AppImage/assets/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://fernandezangjesus2908.github.io/OpenModelica-AppImage/#website",
+        "url": "https://fernandezangjesus2908.github.io/OpenModelica-AppImage/",
+        "name": "OpenModelica AppImage (comunitario, no oficial)",
+        "inLanguage": "es",
+        "description": "Página del empaquetado comunitario no oficial de OpenModelica como AppImage portable y actualizable para Linux."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "OpenModelica Community AppImage",
+        "alternateName": "OpenModelica AppImage",
+        "softwareVersion": "1.27.2",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Modeling and simulation environment",
+        "operatingSystem": "Linux x86_64 (glibc >= 2.34)",
+        "downloadUrl": "https://github.com/fernandezangjesus2908/OpenModelica-AppImage/releases/latest/download/OpenModelica-1.27.2-x86_64.AppImage",
+        "installUrl": "https://github.com/fernandezangjesus2908/OpenModelica-AppImage/releases/latest",
+        "softwareHelp": "https://github.com/fernandezangjesus2908/OpenModelica-AppImage",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Organization",
+          "name": "Comunidad OpenModelica AppImage (proyecto no oficial)"
+        },
+        "creditText": "OpenModelica © Open Source Modelica Consortium (OSMC), Linköpings universitet y contribuyentes. Modelica es marca registrada de la Modelica Association. Empaquetado comunitario no oficial.",
+        "isBasedOn": "https://openmodelica.org/",
+        "sameAs": "https://github.com/fernandezangjesus2908/OpenModelica-AppImage"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://fernandezangjesus2908.github.io/OpenModelica-AppImage/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Este AppImage de OpenModelica es oficial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Es un empaquetado comunitario no oficial, no afiliado ni respaldado por el Open Source Modelica Consortium (OSMC) ni por Linköpings universitet. OpenModelica y su logotipo pertenecen a OSMC; Modelica es marca registrada de la Modelica Association. Los paquetes oficiales están en openmodelica.org."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En qué distribuciones Linux funciona el AppImage de OpenModelica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Está probado en Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 y Arch Linux, y funciona en distribuciones x86_64 con glibc 2.34 o superior. Para simulaciones necesita gcc o clang y make del sistema; para la interfaz gráfica, las bibliotecas OpenGL/EGL del sistema."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se actualiza OpenModelica AppImage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El AppImage incluye información de actualización zsync de GitHub Releases. Se puede actualizar con GearLever, AppImageUpdate o ejecutando el propio AppImage con --check-update y --update (por ejemplo --update -r). Las actualizaciones son incrementales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo apoyar al proyecto OpenModelica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Donando al OSMC en openmodelica.org/home/openmodelica-donation/, haciéndose miembro del OSMC, contribuyendo en github.com/OpenModelica/OpenModelica o citando OpenModelica en publicaciones. Este AppImage es solo un envoltorio de distribución comunitario."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --brand: #0e7490;
+      --brand-2: #0f766e;
+      --accent: #38bdf8;
+      --warn-bg: #fff7ed;
+      --warn-line: #fdba74;
+      --warn-ink: #7c2d12;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--brand); text-underline-offset: 0.18em; }
+    a:hover { color: var(--brand-2); }
+    .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 12px; top: 12px; z-index: 100; background: #fff; padding: 8px 12px; border-radius: 8px; }
+    header.site {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: #f8fafc; text-decoration: none; font-weight: 800; letter-spacing: -0.01em; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand small { display: block; font-weight: 600; font-size: 0.72rem; color: #7dd3fc; letter-spacing: 0.04em; text-transform: uppercase; }
+    nav.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.95rem; }
+    nav.links a { color: #cbd5e1; text-decoration: none; padding: 4px 2px; }
+    nav.links a:hover { color: #ffffff; text-decoration: underline; }
+    .hero {
+      background: radial-gradient(1000px 500px at 88% -10%, rgba(45,212,191,0.25), transparent 60%),
+                  radial-gradient(800px 420px at 0% 0%, rgba(56,189,248,0.18), transparent 55%),
+                  linear-gradient(155deg, #0f172a 0%, #172554 55%, #0e7490 130%);
+      color: #f8fafc;
+      padding: 52px 0 44px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 34px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #bae6fd; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(125,211,252,0.35); padding: 5px 11px; border-radius: 999px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.1; margin: 16px 0 12px; letter-spacing: -0.03em; }
+    .hero h1 span { color: #5eead4; }
+    .hero p.lead { font-size: 1.08rem; color: #cbd5e1; max-width: 62ch; margin: 0 0 22px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 17px; border-radius: 10px; font-weight: 700; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2); color: #f8fafc; background: rgba(255,255,255,0.06);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { color: #fff; text-decoration: none; transform: translateY(-1px); background: rgba(255,255,255,0.12); }
+    .btn.primary { background: #2dd4bf; color: #052e2b; border-color: #5eead4; }
+    .btn.primary:hover { background: #5eead4; color: #052e2b; }
+    .hero-art img { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 18px 45px rgba(0,0,0,0.35); display: block; }
+    .hero .meta { color: #94a3b8; font-size: 0.86rem; margin-top: 10px; }
+    .notice {
+      margin-top: 26px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-left: 5px solid #f97316;
+      color: var(--warn-ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+    .notice strong { color: #9a3412; }
+    main { padding: 42px 0 56px; }
+    section { margin: 0 0 46px; scroll-margin-top: 20px; }
+    h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+    h3 { font-size: 1.08rem; margin: 0 0 6px; }
+    .section-sub { color: var(--muted); margin: 0 0 20px; max-width: 75ch; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card, .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .card .ico { font-size: 1.35rem; line-height: 1; margin-bottom: 10px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .steps { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    pre {
+      margin: 10px 0 0; padding: 15px 16px; overflow-x: auto;
+      background: var(--code-bg); color: var(--code-ink); border-radius: 12px;
+      font-size: 0.88rem; line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.92em; }
+    p code, li code, td code { background: #eaf2f6; color: #164e63; padding: 1px 5px; border-radius: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f1f5f9; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: #047857; font-weight: 700; }
+    .req-list { margin: 18px 0 0; padding-left: 1.25rem; color: var(--muted); }
+    .req-list li { margin: 6px 0; }
+    .panel.support { border-color: #a7f3d0; background: linear-gradient(180deg, #f0fdfa, #ffffff); }
+    .link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    .link-tile {
+      display: block; text-decoration: none; background: #fff; border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 15px;
+    }
+    .link-tile:hover { border-color: #5eead4; text-decoration: none; box-shadow: 0 6px 18px rgba(14,116,144,0.12); }
+    .link-tile strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .link-tile span { color: var(--muted); font-size: 0.9rem; }
+    details { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 14px 16px; margin: 10px 0; }
+    details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    details p { margin: 10px 0 0; color: var(--muted); }
+    .en-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 20px 22px; }
+    .en-box p { margin: 0 0 8px; color: #1e3a8a; }
+    .en-box p:last-child { margin-bottom: 0; }
+    footer.site { background: #0f172a; color: #cbd5e1; padding: 30px 0 36px; font-size: 0.92rem; }
+    footer.site a { color: #7dd3fc; }
+    footer.site .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
+    footer.site small { display: block; color: #94a3b8; margin-top: 14px; max-width: 100ch; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { max-width: 640px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .cards { grid-template-columns: 1fr; }
+      .link-grid { grid-template-columns: 1fr; }
+      .hero { padding: 34px 0 32px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site">
+    <div class="container nav">
+      <a class="brand" href="./" aria-label="Inicio — OpenModelica AppImage comunitario">
+        <img src="assets/favicon.svg" alt="" width="34" height="34">
+        <span>OpenModelica AppImage<small>Comunitario · No oficial</small></span>
+      </a>
+      <nav class="links" aria-label="Navegación principal">
+        <a href="#descargar">Descargar</a>
+        <a href="#uso">Uso</a>
+        <a href="#actualizaciones">Actualizar</a>
+        <a href="#compatibilidad">Compatibilidad</a>
+        <a href="#apoyar">Apoyar a OSMC</a>
+        <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="titulo">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Proyecto comunitario · No oficial</span>
+          <h1 id="titulo">OpenModelica <span>AppImage</span><br>portátil y actualizable para Linux</h1>
+          <p class="lead">
+            AppImage de <strong>OpenModelica 1.27.2</strong> para Linux x86_64 con OMEdit, <code>omc</code>,
+            OMShell, OMNotebook, OMPlot, OMSimulator y las bibliotecas Modelica estándar en caché.
+            Funciona en Ubuntu, Debian, Fedora, Arch Linux y otras distribuciones modernas, con
+            actualizaciones incrementales mediante zsync.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/releases/latest">⬇ Descargar v1.27.2</a>
+            <a class="btn" href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage">Código y releases en GitHub</a>
+            <a class="btn" href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/blob/main/README.md">README completo</a>
+          </div>
+          <p class="meta">Versión 1.27.2 · Linux x86_64 · glibc ≥ 2.34 · Licencia del empaquetado GPL-3.0 · Actualizable con GearLever, AppImageUpdate o <code>--update</code></p>
+          <div class="notice">
+            <strong>Aviso importante de atribución:</strong> este AppImage es un empaquetado comunitario
+            <strong>no oficial</strong> y no está afiliado, patrocinado ni respaldado por el
+            <strong>Open Source Modelica Consortium (OSMC)</strong> ni por Linköpings universitet.
+            <strong>OpenModelica</strong> y su logotipo pertenecen a OSMC; <strong>Modelica</strong> es una
+            marca registrada de la Modelica Association. Todo el mérito de OpenModelica es de OSMC, Linköpings
+            universitet y sus contribuyentes. Si necesitas paquetes oficiales o soporte, consulta
+            <a href="https://openmodelica.org/download/download-linux/">openmodelica.org/download/download-linux</a>.
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/banner.svg" alt="OpenModelica AppImage — build comunitario no oficial para Linux x86_64 con OMEdit, omc, OMSimulator y actualización zsync" width="1200" height="630">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido" class="container">
+    <section aria-labelledby="incluye">
+      <h2 id="incluye">¿Qué incluye este AppImage de OpenModelica?</h2>
+      <p class="section-sub">Todo lo necesario para modelar y simular con Modelica desde un único archivo ejecutable, sin instalar OpenModelica en el sistema.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🖥️</div>
+          <h3>OMEdit (GUI)</h3>
+          <p>Entorno gráfico de OpenModelica con editor de modelos, navegador de bibliotecas, simulación y visualización. Se inicia por defecto al abrir el AppImage.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚙️</div>
+          <h3><code>omc</code> y herramientas CLI</h3>
+          <p>Compilador y scripting de OpenModelica, además de OMShell, OMShell-terminal, OMNotebook, OMPlot y OMSimulator / OMSimulatorPython3 (FMI/SSP).</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📚</div>
+          <h3>Bibliotecas Modelica</h3>
+          <p>Caché con Modelica 4.1.0+maint.om, 4.0.0+maint.om, 3.2.3+maint.om, ModelicaServices, Complex, ObsoleteModelica4 y ModelicaReference; se extraen automáticamente sin Internet.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔄</div>
+          <h3>Actualización incremental</h3>
+          <p>Información de actualización ZSync incrustada apuntando a GitHub Releases. Compatible con GearLever, AppImageUpdate y el propio <code>--update</code>; descarga solo los bloques cambiados.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧳</div>
+          <h3>Portable y autocontenido</h3>
+          <p>Empaquetado sobre Ubuntu 22.04 (glibc 2.35) con Qt 5/WebEngine y OpenSceneGraph incluidos. No necesita instalar OpenModelica ni sus bibliotecas Qt; usa el compilador C del sistema para simular.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <h3>Transparencia y créditos</h3>
+          <p>Código de empaquetado abierto (GPL-3.0), avisos de licencia de OpenModelica incluidos dentro del AppImage y reconocimiento explícito a OSMC y a la comunidad OpenModelica.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="descargar" aria-labelledby="descargar-titulo">
+      <h2 id="descargar-titulo">Descargar e instalar en Ubuntu, Debian, Fedora o Arch Linux</h2>
+      <p class="section-sub">Descarga el AppImage desde GitHub Releases, hazlo ejecutable y lánzalo. No requiere instalación tradicional.</p>
+      <div class="steps">
+        <div class="panel">
+          <h3>1. Descarga</h3>
+          <p>Obtén <code>OpenModelica-1.27.2-x86_64.AppImage</code> (y opcionalmente su <code>.zsync</code>) desde la última release:</p>
+          <p><a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/releases/latest">github.com/fernandezangjesus2908/OpenModelica-AppImage/releases/latest</a></p>
+          <h3 style="margin-top:16px">2. Hazlo ejecutable y ejecútalo</h3>
+<pre><code>chmod +x OpenModelica-1.27.2-x86_64.AppImage
+
+./OpenModelica-1.27.2-x86_64.AppImage              # Abre OMEdit
+./OpenModelica-1.27.2-x86_64.AppImage omc --version
+./OpenModelica-1.27.2-x86_64.AppImage --help</code></pre>
+        </div>
+        <div class="panel">
+          <h3>Integración con el escritorio</h3>
+          <p>Instálalo con <a href="https://github.com/mijorus/gearlever">GearLever</a> o AppImageLauncher para añadirlo al menú de aplicaciones y recibir actualizaciones automáticas.</p>
+          <h3 style="margin-top:16px">¿Sin FUSE?</h3>
+          <p>Si tu sistema no tiene FUSE 2, ejecuta con extracción temporal:</p>
+<pre><code>APPIMAGE_EXTRACT_AND_RUN=1 ./OpenModelica-1.27.2-x86_64.AppImage --version</code></pre>
+          <h3 style="margin-top:16px">Dependencias habituales</h3>
+          <ul class="req-list">
+            <li><strong>Simular:</strong> <code>gcc</code> o <code>clang</code>, <code>make</code> y cabeceras de libc.</li>
+            <li><strong>GUI:</strong> <code>libgl1</code>/<code>libegl1</code> (Ubuntu/Debian), <code>libglvnd</code> (Fedora/Arch), X11 o XWayland.</li>
+            <li><strong>OMSimulatorPython3:</strong> <code>python3</code> del sistema.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="uso" aria-labelledby="uso-titulo">
+      <h2 id="uso-titulo">Uso: OMEdit, omc y simulación Modelica</h2>
+      <p class="section-sub">El AppImage funciona como lanzador multiherramienta. El primer argumento selecciona la herramienta; sin argumentos abre OMEdit.</p>
+<pre><code>./OpenModelica-1.27.2-x86_64.AppImage                  # OMEdit (GUI)
+./OpenModelica-1.27.2-x86_64.AppImage omc run.mos      # omc con un script .mos
+./OpenModelica-1.27.2-x86_64.AppImage OMShell          # OMShell interactivo
+./OpenModelica-1.27.2-x86_64.AppImage OMShell-terminal
+./OpenModelica-1.27.2-x86_64.AppImage OMSimulatorPython3 -c "import OMSimulator; print(OMSimulator.version)"</code></pre>
+      <p class="section-sub" style="margin-top:16px">Ejemplo mínimo de simulación (<code>M.mo</code>):</p>
+<pre><code>model M
+  Real x(start=1);
+equation
+  der(x) = -x;
+end M;</code></pre>
+      <p class="section-sub" style="margin-top:14px">Con <code>run.mos</code>:</p>
+<pre><code>loadFile("M.mo");
+loadModel(Modelica);
+simulate(M, stopTime=1.0);
+val(x, 1.0);</code></pre>
+    </section>
+
+    <section id="actualizaciones" aria-labelledby="act-titulo">
+      <h2 id="act-titulo">Actualizar OpenModelica AppImage (zsync)</h2>
+      <p class="section-sub">La información de actualización incrustada es:</p>
+<pre><code>gh-releases-zsync|fernandezangjesus2908|OpenModelica-AppImage|latest|OpenModelica-*-x86_64.AppImage.zsync</code></pre>
+      <div class="steps" style="margin-top:16px">
+        <div class="panel">
+          <h3>Desde el propio AppImage</h3>
+<pre><code>./OpenModelica-1.27.2-x86_64.AppImage --describe-update
+./OpenModelica-1.27.2-x86_64.AppImage --check-update   # 1 = hay actualización, 0 = al día
+./OpenModelica-1.27.2-x86_64.AppImage --update         # Actualiza en el mismo archivo
+./OpenModelica-1.27.2-x86_64.AppImage --update -r      # Actualiza y borra el respaldo .zs-old</code></pre>
+        </div>
+        <div class="panel">
+          <h3>GearLever y AppImageUpdate</h3>
+          <p>GearLever detecta automáticamente la información de actualización del AppImage. También funciona con <a href="https://github.com/AppImage/AppImageUpdate">AppImageUpdate</a> y gestores compatibles.</p>
+          <p>Cada nueva versión se publica en GitHub Releases junto con su archivo <code>.zsync</code>; las actualizaciones descargan solo los bloques que cambian.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compatibilidad" aria-labelledby="compat-titulo">
+      <h2 id="compat-titulo">Compatibilidad verificada</h2>
+      <p class="section-sub">Probado en contenedores limpios con <code>APPIMAGE_EXTRACT_AND_RUN=1</code> y montado con FUSE en Arch Linux.</p>
+      <table>
+        <thead>
+          <tr><th>Distribución</th><th>glibc</th><th>Compilador</th><th>omc + simulación</th><th>OMEdit (offscreen)</th><th>OMSimulatorPython3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ubuntu 22.04 LTS</td><td>2.35</td><td>GCC 11.4</td><td class="ok">OK</td><td class="ok">OK</td><td class="ok">OK</td></tr>
+          <tr><td>Ubuntu 24.04 LTS</td><td>2.39</td><td>GCC 13.3</td><td class="ok">OK</td><td class="ok">OK</td><td class="ok">OK</td></tr>
+          <tr><td>Debian 12 (bookworm)</td><td>2.36</td><td>GCC 12.2</td><td class="ok">OK</td><td class="ok">OK</td><td class="ok">OK</td></tr>
+          <tr><td>Fedora 45</td><td>2.44</td><td>GCC 16.2</td><td class="ok">OK</td><td class="ok">OK</td><td class="ok">OK</td></tr>
+          <tr><td>Arch Linux (2026-12-13)</td><td>2.44</td><td>GCC 16.2</td><td class="ok">OK</td><td class="ok">OK</td><td class="ok">OK</td></tr>
+          <tr><td>Arch Linux anfitrión (FUSE)</td><td>2.44</td><td>GCC 16.2</td><td class="ok">OK</td><td>—</td><td class="ok">OK</td></tr>
+        </tbody>
+      </table>
+      <ul class="req-list">
+        <li>Arquitectura <code>x86_64</code>, glibc ≥ 2.34 (Ubuntu 22.04+, Debian 12+, Fedora 35+, Arch Linux actual).</li>
+        <li>FUSE 2 para montaje directo (<code>libfuse2</code>/<code>libfuse2t64</code>, <code>fuse-libs</code>, <code>fuse2</code>) o variable <code>APPIMAGE_EXTRACT_AND_RUN=1</code>.</li>
+        <li>Los drivers GPU (Mesa, NVIDIA, AMD, Vulkan) se usan siempre del sistema anfitrión y no se empaquetan.</li>
+        <li>Los ejecutables de simulación generados por <code>omc</code> enlazan el runtime del AppImage montado; para ejecutarlos fuera de él, usa una instalación del sistema o conserva las bibliotecas runtime.</li>
+        <li>Limitaciones y notas completas en el <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/blob/main/README.md">README</a>.</li>
+      </ul>
+    </section>
+
+    <section id="apoyar" aria-labelledby="apoyar-titulo">
+      <h2 id="apoyar-titulo">Apoyar a OpenModelica (OSMC) y dar el reconocimiento merecido</h2>
+      <p class="section-sub">Este AppImage es solo un envoltorio de distribución comunitario. El desarrollo de OpenModelica lo hace el <strong>Open Source Modelica Consortium (OSMC)</strong>, una organización sin ánimo de lucro, junto a Linköpings universitet y sus contribuyentes. Si este paquete te resulta útil, apoya directamente al proyecto original:</p>
+      <div class="panel support">
+        <div class="link-grid">
+          <a class="link-tile" href="https://openmodelica.org/home/openmodelica-donation/">
+            <strong>💝 Donar al OSMC</strong>
+            <span>Financia el desarrollo y mantenimiento de OpenModelica.</span>
+          </a>
+          <a class="link-tile" href="https://openmodelica.org/home/consortium/">
+            <strong>🤝 Hacerse miembro del OSMC</strong>
+            <span>Empresas, instituciones, universidades e individuos.</span>
+          </a>
+          <a class="link-tile" href="https://github.com/OpenModelica/OpenModelica/blob/master/CONTRIBUTING.md">
+            <strong>🛠️ Contribuir al proyecto oficial</strong>
+            <span>Código, documentación, traducciones, pruebas o reportes.</span>
+          </a>
+          <a class="link-tile" href="https://github.com/OpenModelica/OpenModelica">
+            <strong>⭐ Código fuente oficial</strong>
+            <span>OpenModelica/OpenModelica en GitHub; dale una estrella y difúndelo.</span>
+          </a>
+          <a class="link-tile" href="https://openmodelica.org/download/download-linux/">
+            <strong>📦 Descargas oficiales para Linux</strong>
+            <span>Paquetes APT/RPM oficiales de OSMC.</span>
+          </a>
+          <a class="link-tile" href="https://github.com/OpenModelica/OpenModelica/blob/master/CITATION.cff">
+            <strong>📝 Citar OpenModelica</strong>
+            <span>Referencias académicas y CITATION.cff oficial.</span>
+          </a>
+          <a class="link-tile" href="https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/">
+            <strong>📚 Documentación oficial</strong>
+            <span>User's Guide, modelos y guías de OpenModelica.</span>
+          </a>
+          <a class="link-tile" href="https://modelica.org/">
+            <strong>🌐 Modelica Association</strong>
+            <span>Lenguaje Modelica y Modelica Standard Library.</span>
+          </a>
+        </div>
+      </div>
+      <p class="section-sub" style="margin-top:16px">Si encuentras un error en OpenModelica, en OMEdit o en las bibliotecas Modelica, repórtalo <strong>upstream</strong> en <a href="https://github.com/OpenModelica/OpenModelica/issues">OpenModelica/OpenModelica/issues</a>. Las incidencias de este empaquetado AppImage pueden comunicarse en <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/issues">el repositorio del proyecto</a>.</p>
+    </section>
+
+    <section aria-labelledby="en-titulo">
+      <div class="en-box">
+        <h2 id="en-titulo" style="margin-bottom:10px">English overview</h2>
+        <p><strong>OpenModelica Community AppImage (unofficial, Linux x86_64)</strong> is a portable, self-updating AppImage of OpenModelica 1.27.2 for Ubuntu, Debian, Fedora, Arch Linux and other distributions with glibc ≥ 2.34. It bundles OMEdit, <code>omc</code>, OMShell, OMNotebook, OMPlot, OMSimulator, the cached Modelica Standard Library releases, and incremental zsync updates via GitHub Releases, GearLever, AppImageUpdate or <code>--update</code>.</p>
+        <p>This is an unofficial community packaging and is not affiliated with, sponsored by, or endorsed by the Open Source Modelica Consortium (OSMC) or Linköping University. "OpenModelica" and its logo belong to OSMC; "Modelica" is a registered trademark of the Modelica Association. All credit belongs to OSMC, Linköping University and the OpenModelica contributors. Please support the upstream project at <a href="https://openmodelica.org/">openmodelica.org</a> and see the <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/blob/main/NOTICE.md">NOTICE</a> for full attribution.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-titulo">
+      <h2 id="faq-titulo">Preguntas frecuentes</h2>
+      <details open>
+        <summary>¿Este AppImage de OpenModelica es oficial?</summary>
+        <p>No. Es un empaquetado comunitario <strong>no oficial</strong>, no afiliado ni respaldado por OSMC ni por Linköpings universitet. OpenModelica y su logotipo pertenecen a OSMC; Modelica es marca registrada de la Modelica Association. Para paquetes oficiales, usa <a href="https://openmodelica.org/download/download-linux/">openmodelica.org/download/download-linux</a>.</p>
+      </details>
+      <details>
+        <summary>¿Funciona en Ubuntu, Debian, Fedora y Arch Linux?</summary>
+        <p>Sí. Está probado en Ubuntu 22.04/24.04, Debian 12, Fedora 45 y Arch Linux (glibc ≥ 2.34). Para simulaciones necesita <code>gcc</code>/<code>clang</code> y <code>make</code> del sistema; para OMEdit, las bibliotecas OpenGL/EGL del sistema.</p>
+      </details>
+      <details>
+        <summary>¿Cómo actualizo OpenModelica AppImage?</summary>
+        <p>Con GearLever, AppImageUpdate o el propio AppImage: <code>--check-update</code>, <code>--update</code> o <code>--update -r</code>. Las actualizaciones usan zsync y descargan solo los bloques que cambian desde GitHub Releases.</p>
+      </details>
+      <details>
+        <summary>¿Cómo apoyo al proyecto OpenModelica?</summary>
+        <p>Donando al OSMC en <a href="https://openmodelica.org/home/openmodelica-donation/">openmodelica.org/home/openmodelica-donation/</a>, haciéndote miembro, contribuyendo en <a href="https://github.com/OpenModelica/OpenModelica">GitHub</a> o citando OpenModelica. Este AppImage es solo un envoltorio de distribución comunitario.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container">
+      <div class="foot-links">
+        <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage">Repositorio del empaquetado</a>
+        <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/releases">Releases</a>
+        <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/issues">Incidencias del empaquetado</a>
+        <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/blob/main/README.md">README</a>
+        <a href="https://github.com/fernandezangjesus2908/OpenModelica-AppImage/blob/main/NOTICE.md">NOTICE y atribución</a>
+        <a href="https://openmodelica.org/">OpenModelica.org (oficial)</a>
+        <a href="https://openmodelica.org/home/openmodelica-donation/">Donar a OSMC</a>
+        <a href="https://openmodelica.org/terms-of-service/">Términos de OpenModelica</a>
+        <a href="https://modelica.org/">Modelica Association</a>
+      </div>
+      <div>OpenModelica © 1998–Open Source Modelica Consortium (OSMC), c/o Linköpings universitet, y contribuyentes. OpenModelica y su logotipo pertenecen a OSMC; Modelica es una marca registrada de la Modelica Association.</div>
+      <small>Este es un empaquetado comunitario no oficial y no está afiliado, patrocinado ni respaldado por OSMC ni por Linköpings universitet. Los paquetes y la documentación oficiales están disponibles en <a href="https://openmodelica.org/">openmodelica.org</a>. Los componentes de terceros incluidos conservan sus propias licencias; consulta el archivo NOTICE y los avisos incluidos dentro del AppImage.</small>
+    </div>
+  </footer>
+</body>
+</html>

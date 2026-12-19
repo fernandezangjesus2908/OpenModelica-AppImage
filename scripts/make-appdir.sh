@@ -66,6 +66,9 @@ install -Dm644 /usr/share/pixmaps/omedit.png "${APPDIR}/usr/share/icons/hicolor/
 ln -sfn OpenModelica.png "${APPDIR}/.DirIcon"
 
 mkdir -p "${APPDIR}/usr/share/doc/openmodelica-appimage/licenses"
+install -Dm644 "${ROOT}/README.md" "${APPDIR}/usr/share/doc/openmodelica-appimage/README.md"
+install -Dm644 "${ROOT}/NOTICE.md" "${APPDIR}/usr/share/doc/openmodelica-appimage/NOTICE.md"
+install -Dm644 "${ROOT}/LICENSE" "${APPDIR}/usr/share/doc/openmodelica-appimage/LICENSE"
 for pkg in openmodelica omc omc-common omedit omlibrary omsimulator libomsimulator omplot omshell omnotebook; do
   if [ -f "/usr/share/doc/${pkg}/copyright" ]; then
     cp -a "/usr/share/doc/${pkg}/copyright" "${APPDIR}/usr/share/doc/openmodelica-appimage/licenses/copyright-${pkg}"

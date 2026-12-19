@@ -12,7 +12,12 @@ fi
 
 usage() {
   cat <<'EOF'
-OpenModelica AppImage
+OpenModelica AppImage (empaquetado comunitario no oficial)
+
+OpenModelica es un proyecto del Open Source Modelica Consortium (OSMC) y sus
+contribuyentes: https://openmodelica.org/ — https://github.com/OpenModelica/OpenModelica
+Este AppImage no está afiliado ni respaldado por OSMC. "Modelica" es una marca
+registrada de la Modelica Association. Apoya al proyecto: https://openmodelica.org/home/openmodelica-donation/
 
 Uso:
   OpenModelica-*.AppImage [archivo.mo|archivo.mos]     Inicia OMEdit (GUI)
@@ -37,6 +42,7 @@ Mantenimiento y actualizaciones:
 Notas:
   - Simular modelos requiere un compilador de C (gcc o clang) y make del sistema.
   - Para usar Wayland se recomienda XWayland (DISPLAY definido).
+  - Proyecto, documentación y avisos: https://github.com/fernandezangjesus2908/OpenModelica-AppImage
 EOF
 }
 

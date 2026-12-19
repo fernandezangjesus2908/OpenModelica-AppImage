@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="OpenModelica AppImage — build comunitario no oficial para Linux">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.55" stop-color="#1e3a5f"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1060" cy="110" r="190" fill="#38bdf8" fill-opacity="0.10"/>
+  <circle cx="1110" cy="560" r="240" fill="#2dd4bf" fill-opacity="0.09"/>
+  <rect x="78" y="74" width="322" height="52" rx="26" fill="#ffffff" fill-opacity="0.10" stroke="#7dd3fc" stroke-opacity="0.45"/>
+  <text x="239" y="108" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="2.2" fill="#bae6fd">COMUNIDAD · NO OFICIAL</text>
+  <text x="78" y="290" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="88" font-weight="800" fill="#ffffff">OpenModelica</text>
+  <text x="78" y="392" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="78" font-weight="800" fill="url(#accent)">AppImage</text>
+  <rect x="78" y="440" width="160" height="6" rx="3" fill="url(#accent)"/>
+  <text x="78" y="500" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="29" fill="#e2e8f0">Linux x86_64 · OMEdit · omc · OMSimulator · Actualizable con zsync</text>
+  <text x="78" y="556" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="22" fill="#94a3b8">Crédito y reconocimiento a OSMC · Linköpings universitet · Modelica Association</text>
+</svg>
