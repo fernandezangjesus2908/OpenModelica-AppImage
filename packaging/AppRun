@@ -1,0 +1,187 @@
+#!/usr/bin/env bash
+# AppRun for the OpenModelica AppImage.
+# Multi-call launcher: default OMEdit, CLI tools via first argument or symlink name.
+set -u
+
+if [ -n "${APPDIR:-}" ] && [ -d "${APPDIR}/usr" ]; then
+  HERE="${APPDIR}"
+else
+  HERE="$(cd -- "$(dirname -- "$(readlink -f -- "$0")")" >/dev/null 2>&1 && pwd)"
+  export APPDIR="${HERE}"
+fi
+
+usage() {
+  cat <<'EOF'
+OpenModelica AppImage
+
+Uso:
+  OpenModelica-*.AppImage [archivo.mo|archivo.mos]     Inicia OMEdit (GUI)
+  OpenModelica-*.AppImage omc [argumentos...]          Ejecuta omc (CLI / scripting)
+  OpenModelica-*.AppImage OMEdit [argumentos...]       Interfaz gráfica OMEdit
+  OpenModelica-*.AppImage OMShell [argumentos...]      Shell interactivo de Modelica
+  OpenModelica-*.AppImage OMShell-terminal [...]       Shell de Modelica en terminal
+  OpenModelica-*.AppImage OMNotebook [...]             Cuaderno interactivo
+  OpenModelica-*.AppImage OMPlot [...]                 Visor de resultados .mat/.csv
+  OpenModelica-*.AppImage OMSimulator [...]            Simulador FMI/SSP
+  OpenModelica-*.AppImage OMSimulatorPython3 [...]     Enlace Python de OMSimulator
+
+También se acepta --omc, --omshell, --omshell-terminal, --omnotebook,
+--omplot, --omsimulator, --omsimulator-python3 y --omedit.
+
+Mantenimiento y actualizaciones:
+  OpenModelica-*.AppImage --update                     Busca y aplica una actualización
+  OpenModelica-*.AppImage --check-update               Comprueba si hay actualización (código 1 = sí)
+  OpenModelica-*.AppImage --describe-update            Muestra la información de actualización
+  OpenModelica-*.AppImage --help                       Muestra esta ayuda
+
+Notas:
+  - Simular modelos requiere un compilador de C (gcc o clang) y make del sistema.
+  - Para usar Wayland se recomienda XWayland (DISPLAY definido).
+EOF
+}
+
+run_updater() {
+  local mode="$1"
+  shift || true
+  local updater_dir="${HERE}/usr/lib/openmodelica-appimage/updater"
+  local tool="${updater_dir}/bin/appimageupdatetool"
+
+  if [ ! -x "${tool}" ]; then
+    echo "Error: no se encontró la herramienta de actualización en ${tool}" >&2
+    exit 1
+  fi
+  if [ -z "${APPIMAGE:-}" ] || [ ! -f "${APPIMAGE}" ]; then
+    echo "Error: este comando solo funciona al ejecutar el archivo .AppImage." >&2
+    exit 1
+  fi
+  local appimage_real
+  appimage_real="$(readlink -f -- "${APPIMAGE}")"
+  local status=0
+
+  # Evita volcar core si appimageupdatetool lanza una excepción C++ (p. ej. sin red).
+  ulimit -c 0 2>/dev/null || true
+  case "${mode}" in
+    update)
+      local has_overwrite=0 arg
+      for arg in "$@"; do
+        case "${arg}" in
+          -O|--overwrite) has_overwrite=1 ;;
+        esac
+      done
+      if [ "${has_overwrite}" -eq 0 ]; then
+        set -- -O "$@"
+      fi
+      env LD_LIBRARY_PATH="${updater_dir}/lib" "${tool}" "$@" "${appimage_real}" || status=$?
+      ;;
+    check)
+      env LD_LIBRARY_PATH="${updater_dir}/lib" "${tool}" -j "${appimage_real}" || status=$?
+      ;;
+    describe)
+      env LD_LIBRARY_PATH="${updater_dir}/lib" "${tool}" -d "${appimage_real}" || status=$?
+      ;;
+  esac
+  if [ "${status}" -ge 128 ]; then
+    echo >&2
+    echo "Error: appimageupdatetool terminó de forma anormal (código ${status})." >&2
+    echo "Comprueba tu conexión a Internet y que el repositorio de actualizaciones exista." >&2
+    exit 1
+  fi
+  exit "${status}"
+}
+
+SELF_NAME="$(basename -- "$0")"
+TOOL=""
+ONLY_UPDATE=0
+
+# Multi-call invocation by symlink name (e.g. ln -s OpenModelica.AppImage omc)
+case "${SELF_NAME}" in
+  omc|OMEdit|OMNotebook|OMPlot|OMShell|OMShell-terminal|OMSimulator|OMSimulatorPython3)
+    TOOL="${SELF_NAME}"
+    ;;
+esac
+
+if [ -z "${TOOL}" ] && [ "$#" -gt 0 ]; then
+  case "$1" in
+    --update)
+      shift
+      run_updater update "$@"
+      ;;
+    --check-update)
+      run_updater check
+      ;;
+    --describe-update)
+      run_updater describe
+      ;;
+    --help|-h|--appimage-help)
+      usage
+      exit 0
+      ;;
+    --version)
+      TOOL="omc"
+      shift
+      set -- --version
+      ;;
+    --omc)
+      TOOL="omc"
+      shift
+      ;;
+    --omedit)
+      TOOL="OMEdit"
+      shift
+      ;;
+    --omshell)
+      TOOL="OMShell"
+      shift
+      ;;
+    --omshell-terminal)
+      TOOL="OMShell-terminal"
+      shift
+      ;;
+    --omnotebook)
+      TOOL="OMNotebook"
+      shift
+      ;;
+    --omplot)
+      TOOL="OMPlot"
+      shift
+      ;;
+    --omsimulator)
+      TOOL="OMSimulator"
+      shift
+      ;;
+    --omsimulator-python3|--OMSimulatorPython3)
+      TOOL="OMSimulatorPython3"
+      shift
+      ;;
+    omc|OMEdit|OMNotebook|OMPlot|OMShell|OMShell-terminal|OMSimulator|OMSimulatorPython3)
+      TOOL="$1"
+      shift
+      ;;
+  esac
+fi
+if [ -z "${TOOL}" ]; then
+  TOOL="OMEdit"
+fi
+
+# Runtime environment pointing at the bundled installation.
+export OPENMODELICAHOME="${HERE}/usr"
+
+export QT_PLUGIN_PATH="${HERE}/usr/lib/x86_64-linux-gnu/qt5/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="${QT_PLUGIN_PATH}/platforms"
+export QML2_IMPORT_PATH="${HERE}/usr/lib/x86_64-linux-gnu/qt5/qml"
+export QML_IMPORT_PATH="${QML2_IMPORT_PATH}"
+export QTWEBENGINEPROCESS_PATH="${HERE}/usr/lib/x86_64-linux-gnu/qt5/libexec/QtWebEngineProcess"
+export QTWEBENGINE_RESOURCES_PATH="${HERE}/usr/share/qt5/resources"
+export QTWEBENGINE_LOCALES_PATH="${HERE}/usr/share/qt5/translations/qtwebengine_locales"
+export QTWEBENGINE_DISABLE_SANDBOX="${QTWEBENGINE_DISABLE_SANDBOX:-1}"
+
+export PATH="${HERE}/usr/bin:${PATH:-/usr/local/bin:/usr/bin:/bin}"
+# No se exporta LD_LIBRARY_PATH global: cada ELF del AppDir lleva RPATH $ORIGIN y así
+# no contaminamos subprocesos del sistema (compilador, make, /bin/sh, etc.).
+
+TARGET="${HERE}/usr/bin/${TOOL}"
+if [ ! -x "${TARGET}" ]; then
+  echo "Error: no se encontró el ejecutable ${TOOL} en el AppImage." >&2
+  exit 127
+fi
+exec "${TARGET}" "$@"

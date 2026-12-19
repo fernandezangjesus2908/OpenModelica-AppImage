@@ -1,0 +1,6 @@
+AppDir/
+build/tools/
+build/*.log
+out/
+core
+core.*

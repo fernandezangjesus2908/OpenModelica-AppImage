@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OpenModelica
+GenericName=Modeling and Simulation Environment
+Comment=Open-source Modelica-based modeling and simulation environment
+Comment[es]=Entorno de modelado y simulación basado en Modelica
+Exec=AppRun %F
+Icon=OpenModelica
+Terminal=false
+StartupNotify=true
+StartupWMClass=OMEdit
+Categories=Development;Education;Science;Math;Engineering;
+Keywords=Modelica;simulation;OMEdit;OpenModelica;omc;
+MimeType=text/x-modelica;text/x-onb;application/x-omnotebook;
+X-AppImage-Name=OpenModelica
+X-AppImage-Version=1.27.2

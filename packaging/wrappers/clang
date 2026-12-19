@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Redirects omc's default "clang" compiler lookup to a host compiler when the
+# AppImage itself does not ship one. Prefers a real clang found outside the
+# AppDir, and falls back to gcc/g++ so simulations work on gcc-only systems.
+set -u
+
+PROG="$(basename -- "$0")"
+APPDIR_HERE="$(cd -- "$(dirname -- "$(readlink -f -- "$0")")/../.." >/dev/null 2>&1 && pwd)"
+APPDIR_HERE="$(readlink -f -- "${APPDIR_HERE}" 2>/dev/null || printf '%s' "${APPDIR_HERE}")"
+
+find_host_compiler() {
+  local name="$1" dir candidate real old_ifs
+  old_ifs="${IFS}"
+  IFS=':'
+  # shellcheck disable=SC2086
+  set -- ${PATH:-/usr/local/bin:/usr/bin:/bin}
+  IFS="${old_ifs}"
+  for dir in "$@"; do
+    [ -n "${dir}" ] || dir="."
+    case "$(readlink -f -- "${dir}" 2>/dev/null || printf '%s' "${dir}")" in
+      "${APPDIR_HERE}"|"${APPDIR_HERE}"/*) continue ;;
+    esac
+    candidate="${dir}/${name}"
+    [ -x "${candidate}" ] && [ ! -d "${candidate}" ] || continue
+    real="$(readlink -f -- "${candidate}" 2>/dev/null || printf '%s' "${candidate}")"
+    case "${real}" in
+      "${APPDIR_HERE}"|"${APPDIR_HERE}"/*) continue ;;
+    esac
+    printf '%s\n' "${candidate}"
+    return 0
+  done
+  return 1
+}
+
+if [ "${PROG}" = "clang++" ]; then
+  REAL_COMPILER="$(find_host_compiler clang++ || find_host_compiler g++ || true)"
+else
+  REAL_COMPILER="$(find_host_compiler clang || find_host_compiler gcc || find_host_compiler cc || true)"
+fi
+
+if [ -z "${REAL_COMPILER}" ]; then
+  echo "OpenModelica AppImage: no se encontró un compilador de C/C++ del sistema (gcc o clang) para '${PROG}'." >&2
+  echo "Instala gcc/g++ o clang y make (por ejemplo: build-essential en Ubuntu/Debian, gcc gcc-c++ make en Fedora, base-devel en Arch)." >&2
+  exit 127
+fi
+
+exec "${REAL_COMPILER}" "$@"
