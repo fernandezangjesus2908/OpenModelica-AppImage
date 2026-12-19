@@ -20,9 +20,22 @@ Incluye OpenModelica, OMEdit, Qt5/WebEngine, OpenSceneGraph y las bibliotecas Mo
 | Arquitectura | `x86_64` |
 | glibc | `>= 2.34` (Ubuntu 22.04+, Debian 12+, Fedora 35+, Arch Linux actual) |
 | FUSE 2 (opcional) | Para montar el AppImage directamente: `libfuse2` / `libfuse2t64` (Ubuntu/Debian), `fuse-libs` (Fedora), `fuse2` (Arch). Sin FUSE puedes ejecutar con `APPIMAGE_EXTRACT_AND_RUN=1` (la extracción en cada arranque es más lenta). |
-| GUI (OMEdit) | Sesión X11 o XWayland (`DISPLAY`) y bibliotecas gráficas Mesa/GL del sistema (`libgl1`, `libegl1` en Ubuntu/Debian; `mesa-libGL`, `mesa-libEGL` en Fedora; `mesa` en Arch). No se empaquetan drivers GPU. |
+| GUI (OMEdit) | Sesión X11 o XWayland (`DISPLAY`) y bibliotecas gráficas del sistema (`libgl1`, `libegl1` en Ubuntu/Debian; `libglvnd-glx`, `libglvnd-egl` en Fedora; `libglvnd` en Arch). No se empaquetan drivers GPU. |
 | Simulaciones | Compilador de C y `make` del sistema: `gcc g++ make libc6-dev` (Ubuntu/Debian), `gcc gcc-c++ make glibc-devel` (Fedora), `base-devel` (Arch). El AppImage redirige automáticamente las llamadas de `omc` a `clang` hacia el `clang` o `gcc` del anfitrión. |
 | `OMSimulatorPython3` | Requiere `python3` del sistema. |
+
+### Compatibilidad verificada
+
+El AppImage final se probó en contenedores limpios con `APPIMAGE_EXTRACT_AND_RUN=1` y también montado con FUSE en Arch Linux:
+
+| Distribución | glibc | Compilador usado | `omc` + simulación Modelica | OMEdit (offscreen) | `OMSimulatorPython3` |
+|---|---|---|---|---|---|
+| Ubuntu 22.04 LTS | 2.35 | GCC 11.4 | OK | OK | OK |
+| Ubuntu 24.04 LTS | 2.39 | GCC 13.3 | OK | OK | OK |
+| Debian 12 (bookworm) | 2.36 | GCC 12.2 | OK | OK | OK |
+| Fedora 45 | 2.44 | GCC 16.2 | OK | OK | OK |
+| Arch Linux (2026-12-13) | 2.44 | GCC 16.2 | OK | OK | OK |
+| Arch Linux anfitrión (FUSE) | 2.44 | GCC 16.2 | OK | — | OK |
 
 ## Descarga y uso
 
@@ -112,6 +125,7 @@ Estructura del proyecto:
 - `build/Dockerfile`: imagen constructora.
 - `packaging/AppRun`: lanzador multiherramienta y gestión de actualizaciones.
 - `packaging/wrappers/clang`: redirección de `clang`/`clang++` al compilador del sistema.
+- `packaging/wrappers/OMSimulatorPython3`: lanzador corregido de `OMSimulatorPython3` (comillas en argumentos y `PYTHONPATH` correcto).
 - `packaging/updater/`: `appimageupdatetool` mínimo con sus bibliotecas.
 - `scripts/make-appdir.sh`: ensamblado del AppDir, clausura `ldd`, RPATHs y enlaces.
 - `scripts/build-appimage.sh`: empaquetado final y generación de `.zsync`.
@@ -121,6 +135,7 @@ Estructura del proyecto:
 - La primera vez que se usa `loadModel(Modelica)` en un `HOME` limpio puede intentar consultar el índice de bibliotecas en línea; si no hay red, las bibliotecas en caché incluidas se extraen igualmente.
 - Los ejecutables de simulación generados por `omc` enlazan las bibliotecas de runtime mediante la ruta del AppImage montado; si necesitas ejecutar un binario de simulación fuera del AppImage, compila/enlaza con una instalación de OpenModelica del sistema o mantén las bibliotecas runtime disponibles.
 - El AppImage no está firmado con GPG, por lo que `appimageupdatetool` muestra un aviso de validación; la integridad de la descarga se verifica mediante el hash SHA-1 de zsync.
+- `--update` sobrescribe el AppImage en el mismo archivo y guarda una copia de seguridad `<archivo>.zs-old`; añade `-r` (`--update -r`) para eliminarla tras una actualización correcta.
 - Los plugins OSG opcionales que arrastran dependencias muy pesadas (gdal, ffmpeg, poppler, Coin, Collada, SVG) se excluyen para reducir el tamaño; OMEdit funciona con los plugins restantes.
 - Los drivers gráficos (Mesa, NVIDIA, AMD, Vulkan, etc.) se usan siempre del sistema anfitrión.
 

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Lanzador de OMSimulatorPython3 para el AppImage.
+# El script original del paquete usa `python3 $@` sin comillas (rompe argumentos
+# con espacios como -c 'import OMSimulator') y apunta PYTHONPATH a multiarch en
+# lugar de .../omc, donde vive realmente el paquete OMSimulator.
+set -u
+
+APPDIR_HERE="$(cd -- "$(dirname -- "$(readlink -f -- "$0")")/../.." >/dev/null 2>&1 && pwd)"
+APPDIR_HERE="$(readlink -f -- "${APPDIR_HERE}" 2>/dev/null || printf '%s' "${APPDIR_HERE}")"
+OMS_PY_DIR="${APPDIR_HERE}/usr/lib/x86_64-linux-gnu/omc"
+
+export PYTHONPATH="${OMS_PY_DIR}${PYTHONPATH:+:${PYTHONPATH}}"
+exec python3 "$@"
